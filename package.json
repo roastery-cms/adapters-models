@@ -1,0 +1,82 @@
+{
+    "name": "@roastery-adapters/models",
+    "description": "Prisma PostgreSQL adapter for the Models domain in the Roastery CMS ecosystem — exposes modelsPrismaClient via Elysia plugin.",
+    "keywords": [
+        "hoyasumii",
+        "roastery",
+        "roastery-adapters",
+        "@roastery",
+        "@roastery-adapters",
+        "models",
+        "@roastery-adapters/models",
+        "roastery-adapters-models"
+    ],
+    "version": "0.0.1",
+    "author": {
+        "name": "Alan Reis",
+        "email": "alanreisanjo@gmail.com",
+        "url": "https://github.com/Hoyasumii"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/roastery-cms/adapters-models"
+    },
+    "license": "MIT",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "typesVersions": {
+        "*": {
+            "*": [
+                "./dist/*/index.d.ts"
+            ]
+        }
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        },
+        "./*": {
+            "types": "./dist/*/index.d.ts",
+            "import": "./dist/*/index.js",
+            "require": "./dist/*/index.cjs"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "scripts": {
+        "build": "biome check --fix && tsup 'src/generated/prisma/**/*.ts' 'src/**/index.ts' --format esm,cjs --dts --tsconfig tsconfig.build.json --clean --external bun",
+        "test:unit": "bun test --env-file=.env.testing",
+        "test:coverage": "bun test --env-file=.env.testing --coverage",
+        "setup": "bun run build && bun link",
+        "db:setup": "bun prisma migrate dev -n init && bun prisma generate",
+        "prepare": "husky || true",
+        "knip": "knip"
+    },
+    "peerDependencies": {
+        "typescript": "^5",
+        "tsup": "^8.5.1",
+        "@types/bun": "latest"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^20.4.1",
+        "@commitlint/config-conventional": "^20.4.1",
+        "husky": "^9.1.7",
+        "knip": "^6.3.0"
+    },
+    "engines": {
+        "bun": ">=1.3.10"
+    },
+    "dependencies": {
+        "@prisma/adapter-pg": "^7.7.0",
+        "@roastery/barista": "^0.0.5",
+        "@roastery/terroir": "^0.0.9",
+        "dotenv": "^17.4.1",
+        "pg": "^8.20.0",
+        "prisma": "^7.7.0"
+    }
+}

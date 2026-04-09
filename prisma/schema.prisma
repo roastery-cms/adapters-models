@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ModelType {
+  id        String    @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime?
+  name      String    @unique
+  slug      String    @unique
+  schema    String
+  models    Model[]
+
+  @@index([slug])
+}
+
+model Model {
+  id        String    @id @default(uuid())
+  createdAt DateTime
+  updatedAt DateTime?
+  modelTypeId   String
+  modelType ModelType @relation(fields: [modelTypeId], references: [id])
+  data      Json
+
+  @@index([modelTypeId])
+}
