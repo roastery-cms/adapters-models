@@ -8,24 +8,25 @@ datasource db {
 }
 
 model ModelType {
-  id        String    @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime?
-  name      String    @unique
-  slug      String    @unique
-  schema    String
-  models    Model[]
+  id          String    @id @default(uuid())
+  createdAt   DateTime
+  updatedAt   DateTime?
+  name        String    @unique
+  slug        String    @unique
+  description String
+  schema      String
+  models      Model[]
 
   @@index([slug])
 }
 
 model Model {
-  id        String    @id @default(uuid())
-  createdAt DateTime
-  updatedAt DateTime?
-  modelTypeId   String
-  modelType ModelType @relation(fields: [modelTypeId], references: [id])
-  data      Json
+  id          String    @id @default(uuid())
+  createdAt   DateTime
+  updatedAt   DateTime?
+  modelTypeId String
+  modelType   ModelType @relation(fields: [modelTypeId], references: [id])
+  data        Json
 
   @@index([modelTypeId])
 }
