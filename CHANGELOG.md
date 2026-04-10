@@ -5,21 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.4]
+
+### Changed
+
+- Translate CHANGELOG entries to English
+- Update Biome schema to 2.4.11
+
 ## [0.0.3]
 
 ### Added
 
-- Campo `description` no modelo `ModelType` do Prisma schema
+- `description` field on `ModelType` Prisma model
 
 ## [0.0.2]
 
 ### Changed
 
-- Build agora emite apenas ESM (removido output CJS)
+- Build now emits ESM only (dropped CJS output)
 
 ### Added
 
-- `@prisma/client` como dependência explícita
+- `@prisma/client` as an explicit dependency
 
 ## [0.0.1]
 
